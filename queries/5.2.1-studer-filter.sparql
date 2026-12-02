@@ -1,0 +1,8 @@
+PREFIX dblp: <https://dblp.org/rdf/schema#>
+SELECT DISTINCT ?paper WHERE {
+  ?paper dblp:authoredBy <https://dblp.org/pid/s/RudiStuder> .
+  FILTER NOT EXISTS {
+  ?paper dblp:authoredBy ?author .
+  FILTER(?author != <https://dblp.org/pid/s/RudiStuder>)
+  }
+}

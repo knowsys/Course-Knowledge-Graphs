@@ -1,0 +1,13 @@
+# -*- mode: sparql -*-
+#title:people who have won more than one nobel prize
+SELECT ?person ?personLabel ?prizeALabel ?prizeBLabel WHERE {
+  ?person p:P166 ?awardA, ?awardB ;
+          wdt:P31 wd:Q5 .
+  ?awardA ps:P166 ?prizeA .
+  ?awardB ps:P166 ?prizeB .
+  ?prizeA wdt:P361 wd:Q7191 .
+  ?prizeB wdt:P361 wd:Q7191 .
+
+  FILTER(STR(?awardA) < STR(?awardB))
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". }
+}
